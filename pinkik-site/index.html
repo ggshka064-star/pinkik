@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinkik</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Layout: magenta-to-violet wallpaper, a pixel-logo header strip, a lavender sidebar of plain serif links, thick pink-bordered panels for profile, wall and chat. */
+:root {
+  --wall1: #6b2f8f; --wall2: #a136a6; --wall3: #d8399d;
+  --edge: #ff3fae;
+  --head1: #ff6bc0; --head2: #d02f9c;
+  --panel: #e7a6f2;
+  --panel2: #f6c4f6;
+  --ink: #34175f;
+  --muted: #7c4a9c;
+  --link: #5a1a9e;
+  --hot: #a3123c;
+  --btn: #f0d9f4;
+  --pix: #c61f8d;
+  --body: "Times New Roman", Georgia, "DejaVu Serif", serif;
+  --pixel: "VT323", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wall1: #1c0d2e; --wall2: #3a1252; --wall3: #6e1a58;
+    --edge: #d93a9a; --head1: #a8307f; --head2: #6e1a58;
+    --panel: #3d1f55; --panel2: #4b2766;
+    --ink: #f5def8; --muted: #c79ae0; --link: #ffa8e0; --hot: #e03b6a;
+    --btn: #5a3278; --pix: #ffb0e4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --wall1: #1c0d2e; --wall2: #3a1252; --wall3: #6e1a58;
+  --edge: #d93a9a; --head1: #a8307f; --head2: #6e1a58;
+  --panel: #3d1f55; --panel2: #4b2766;
+  --ink: #f5def8; --muted: #c79ae0; --link: #ffa8e0; --hot: #e03b6a;
+  --btn: #5a3278; --pix: #ffb0e4;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--wall1) linear-gradient(100deg, var(--wall1) 0%, var(--wall2) 45%, var(--wall3) 100%) fixed;
+  color: var(--ink); font: 700 14px/1.45 var(--body);
+  padding-block: 0 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px dotted var(--ink); outline-offset: 2px; }
+.shell { max-width: 960px; margin: 0 auto; }
+.hdr { margin-top: 12px; background: linear-gradient(180deg, var(--head1), var(--head2)); border: 4px solid var(--edge); padding: 10px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logo { font: 400 38px/1 var(--pixel); color: var(--pix); background: var(--panel2); border: 3px double var(--edge); padding: 2px 14px 4px; letter-spacing: 2px; text-shadow: 2px 2px 0 rgba(255,255,255,.6); }
+.logo a { color: var(--pix); }
+.logo a:hover { text-decoration: none; }
+.hnote { color: #fff; font-size: 13px; text-shadow: 1px 1px 0 rgba(0,0,0,.35); }
+.hnote b { font: 400 22px var(--pixel); }
+.cols { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+.side, .mainc { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.pn { background: var(--panel); border: 4px solid var(--edge); padding: 10px 12px; min-width: 0; overflow-wrap: anywhere; }
+.pn.in { background: var(--panel2); }
+.pn h3 { margin: 0 0 6px; font: 700 15px var(--body); border-bottom: 2px dotted var(--edge); padding-bottom: 3px; }
+.me { display: flex; gap: 10px; align-items: center; }
+.menu { display: grid; gap: 4px; }
+.menu a { padding: 3px 6px; font-size: 15px; }
+.menu a.on { background: var(--edge); color: #fff; }
+.hd { color: var(--muted); font-weight: 400; }
+.small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.av { display: block; border: 3px solid var(--edge); background: var(--panel2); flex: none; object-fit: cover; }
+.banner { background: linear-gradient(135deg, #7a0f2e, #3f0a26 60%, #5a0f3a); color: #ffd6ec; border: 4px solid var(--edge); padding: 16px 18px; min-height: 78px; display: grid; align-items: center; font: 700 17px/1.4 var(--body); text-shadow: 0 0 8px rgba(255,120,200,.7); overflow-wrap: anywhere; }
+.prof { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; align-items: start; }
+.prof .big { width: 190px; max-width: 100%; height: auto; aspect-ratio: 1; }
+.name { font: 700 22px var(--body); }
+.rule { border: 0; border-top: 2px solid var(--edge); margin: 8px 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn { font: 700 13px var(--body); color: var(--ink); background: var(--btn); border: 2px outset #fff; padding: 4px 14px; cursor: pointer; }
+.btn.red { background: var(--hot); color: #fff; border-color: #e66; }
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .55; cursor: default; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.tabs a.on { color: var(--ink); text-decoration: underline; }
+.post { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 2px dotted var(--edge); }
+.post:first-of-type { border-top: 0; }
+.ph { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.pt { white-space: pre-wrap; font-weight: 400; font-size: 15px; margin-top: 3px; overflow-wrap: anywhere; }
+.pimg { display: block; max-width: 100%; max-height: 420px; border: 3px solid var(--edge); margin-top: 8px; }
+.pa { margin-top: 6px; display: flex; gap: 10px; }
+.lk { font: 700 13px var(--body); background: transparent; border: 0; color: var(--link); cursor: pointer; padding: 0; }
+.lk.on { color: var(--hot); }
+.urow { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 2px dotted var(--edge); }
+.urow:first-of-type { border-top: 0; }
+.urow .grow { flex: 1; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--edge); display: block; }
+form.f { display: grid; gap: 8px; }
+label { display: grid; gap: 3px; }
+input[type=text], textarea, select { width: 100%; font: 400 15px var(--body); color: var(--ink); background: var(--panel2); border: 2px inset var(--edge); padding: 5px 8px; }
+textarea { min-height: 70px; resize: vertical; }
+.err { color: var(--hot); min-height: 1em; }
+.flash { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--panel2); padding: 6px 16px; border: 3px solid var(--edge); z-index: 20; }
+.empty { text-align: center; color: var(--muted); padding: 14px; font-weight: 400; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.opts label { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; cursor: pointer; }
+.sw { width: 18px; height: 18px; border: 2px solid var(--ink); display: inline-block; }
+.chatbox { max-height: 440px; min-height: 160px; overflow-y: auto; display: grid; gap: 8px; align-content: start; padding-right: 4px; }
+.cm { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
+.cm .tx { font-weight: 400; font-size: 15px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.chatrow { display: flex; gap: 8px; }
+.chatrow input { flex: 1; min-width: 0; }
+.gifts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gift { width: 40px; height: 40px; background: var(--panel); border: 2px solid var(--edge); display: grid; place-items: center; padding: 0; }
+button.gift { cursor: pointer; }
+button.gift:hover { background: var(--panel2); transform: translateY(-1px); }
+.petal { position: fixed; top: -30px; pointer-events: none; color: var(--pix); opacity: .8; z-index: 5; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(50px, 110vh) rotate(360deg); opacity: .2; } }
+.sp { position: fixed; pointer-events: none; color: var(--pix); font-size: 14px; z-index: 30; animation: sp .9s ease-out forwards; }
+@keyframes sp { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(14px) scale(.3) rotate(80deg); } }
+@media (prefers-reduced-motion: reduce) { .sp { display: none; } }
+@media (max-width: 720px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .prof { grid-template-columns: minmax(0, 1fr); }
+  .prof .big { width: 140px; }
+  .menu { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pxgrid { display: grid; grid-template-columns: repeat(32, 1fr); width: min(100%, 512px); aspect-ratio: 1; margin: 0 auto; border: 3px solid var(--edge); background: #fff; }
+.pxc { cursor: crosshair; }
+.pxc:hover { outline: 1px solid var(--ink); outline-offset: -1px; }
+.pxpal { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 8px; }
+.pxs { width: 26px; height: 26px; border: 2px solid var(--ink); padding: 0; cursor: pointer; }
+.pxs.on { outline: 3px solid var(--hot); outline-offset: 1px; }
+#login { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(40,10,60,.6); z-index: 50; overflow-y: auto; }
+#login[hidden] { display: none; }
+input[type=password], input[type=email] { width: 100%; font: 400 15px var(--body); color: var(--ink); background: var(--panel2); border: 2px inset var(--edge); padding: 5px 8px; }
+</style>
+</head>
+<body>
+
+
+<div class="shell">
+  <div class="hdr">
+    <div class="logo"><a href="#feed">pinkik*</a></div>
+    <div class="hnote">маленькая розовая сеть для своих · сейчас онлайн: <b id="hereN">–</b></div>
+    <button type="button" class="btn" id="cozy" aria-pressed="false" style="margin-left:auto">Уют: выкл</button>
+  </div>
+  <div class="cols">
+    <aside class="side">
+      <div class="pn" id="side"></div>
+      <div class="pn"><h3>Сейчас на сайте</h3><div id="onlinebox" class="small">Ищем…</div></div>
+    </aside>
+    <main class="mainc">
+      <div id="top"></div>
+      <div id="comp"></div>
+      <div id="bottom"></div>
+    </main>
+  </div>
+</div>
+<div class="flash" id="flash" role="status" hidden></div>
+
+
+<div id="login" hidden>
+  <form class="pn f" id="lform" style="width:min(380px,100%)">
+    <div class="logo" style="justify-self:center"><a href="#">pinkik*</a></div>
+    <div class="tabs" style="justify-content:center"><a href="#" id="tab-in" class="on">Вход</a><a href="#" id="tab-up">Регистрация</a></div>
+    <label for="l-email">Почта<input type="email" id="l-email" autocomplete="email"></label>
+    <label for="l-pass">Пароль<input type="password" id="l-pass" autocomplete="current-password"></label>
+    <div class="err" id="l-err" role="alert"></div>
+    <button class="btn red" type="submit" id="l-go">Войти</button>
+    <button class="btn" type="button" id="l-google">Войти через Google</button>
+    <div class="small">Пароль не короче 6 символов. После входа создашь профиль с ником и аватаркой.</div>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="backend.js"></script>
+</body>
+</html>
